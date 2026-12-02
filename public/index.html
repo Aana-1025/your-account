@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Job board</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        background: #f5f7f6;
+        color: #152822;
+        font-family: system-ui, sans-serif;
+        line-height: 1.5;
+        margin: 0 auto;
+        max-width: 1080px;
+        padding: 24px clamp(16px, 4vw, 36px) 40px;
+      }
+      header { margin-bottom: 24px; }
+      h1, h2, h3, p { margin: 0; }
+      h1 { font-size: 2rem; }
+      h2 { font-size: 1.25rem; margin-bottom: 12px; }
+      h3 { font-size: 1rem; }
+      main { display: grid; gap: 24px; grid-template-columns: 3fr 2fr; align-items: start; }
+      .saved { background: #eaf1ed; border-radius: 12px; padding: 16px; }
+      .jump-link { display: none; color: #185442; }
+      label { display: block; font-weight: 600; margin-bottom: 4px; }
+      input {
+        background: #fff;
+        border: 1px solid #7a9288;
+        border-radius: 8px;
+        color: inherit;
+        font: inherit;
+        min-height: 44px;
+        padding: 8px 12px;
+        width: 100%;
+      }
+      ul { display: grid; gap: 8px; list-style: none; margin: 12px 0 0; padding: 0; }
+      .job-card {
+        align-items: start;
+        background: #fff;
+        border: 1px solid #cedbd5;
+        border-radius: 8px;
+        display: grid;
+        gap: 12px;
+        grid-template-columns: minmax(0, 1fr) auto;
+        padding: 12px;
+      }
+      .job-card p, .status, #empty-saved { color: #41594f; font-size: 0.9rem; }
+      .status:not(:empty) { margin-top: 8px; }
+      .job-card .action-error { color: #9c2924; grid-column: 1 / -1; }
+      .action-error:empty { display: none; }
+      button {
+        background: #185442;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-weight: 600;
+        min-height: 44px;
+        min-width: 4.5rem;
+        padding: 6px 12px;
+      }
+      button.remove, #retry-saved { background: #fff; border-color: #7a9288; color: #185442; }
+      #retry-saved { margin-top: 8px; }
+      button[aria-disabled="true"] { background: #eaf1ed; color: #41594f; cursor: default; }
+      :focus-visible { outline: 3px solid #18705a; outline-offset: 3px; }
+      @media (max-width: 700px) {
+        main { grid-template-columns: 1fr; }
+        .jump-link { display: inline-block; margin-top: 4px; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Job board</h1>
+      <a class="jump-link" href="#saved-heading">Jump to saved jobs</a>
+    </header>
+    <main>
+      <section aria-labelledby="jobs-heading">
+        <h2 id="jobs-heading">Jobs</h2>
+        <label for="search">Search by title, company or place</label>
+        <input id="search" type="search" />
+        <p id="search-status" class="status" role="status"></p>
+        <ul id="jobs"></ul>
+      </section>
+      <section class="saved" aria-labelledby="saved-heading">
+        <h2 id="saved-heading" tabindex="-1">Saved jobs</h2>
+        <p id="saved-status" class="status" role="status"></p>
+        <p id="empty-saved" hidden>No saved jobs yet.</p>
+        <button id="retry-saved" type="button" hidden>Retry loading saved jobs</button>
+        <ul id="saved-jobs"></ul>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
