@@ -14,7 +14,7 @@ npm test       # runs the tests in test/
 
 ## Saved jobs
 
-Use **Save** on a search result and **Remove** in the **Saved jobs** list. The saved list is independent of search and survives page reloads and server restarts. It is shared by everyone using this server.
+Found a job you like? Click **Save**. Try a different search, then refresh the page. Your job will be right where you left it in **Saved jobs**. Click **Remove** to take it off the list. The list also survives a server restart and is shared by everyone using this server.
 
 | Request | Result |
 | --- | --- |
@@ -24,6 +24,8 @@ Use **Save** on a search result and **Remove** in the **Saved jobs** list. The s
 
 Malformed JSON or invalid IDs get a `400` JSON error, unknown jobs get a `404`, and bodies over 4 KiB get a `413`. The built-in tests exercise the HTTP routes with isolated files, including overlapping saves and persistence across restarts.
 
-**Design decision.** `saved-jobs.json` stores job IDs so the catalog remains the source for job details. The server queues writes and replaces the file only after writing a complete new copy, so overlapping saves in one server process preserve both changes.
+**Design decision.** Two quick clicks on the same job should leave you with one saved job. The server handles changes one at a time. Each save reads the latest list and adds the job only if it’s new, so two different jobs saved at the same moment both make it onto the list.
+
+The file stores just the job IDs so the catalog keeps all the job details in one place. Each update writes a complete copy before replacing the old file.
 
 **Next step.** Add accounts and a separate saved list for each user.
