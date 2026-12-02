@@ -1,20 +1,34 @@
 # Job board
 
-A small job board for an insiderOne work sample. It is made up: the jobs and
-companies are not real.
+I wanted students to be able to save a job they like and keep looking. **Saved jobs** keeps a shortlist in the same page, so it’s easy to come back to a listing after a new search, a refresh, or a server restart. The listings in this demo are fictional.
 
-## Run it
+![20-second demo showing a job being saved, a search for Pune, a page reload with the saved job still visible, and the job being removed.](docs/saved-jobs-demo.gif)
 
-You need Node 20 or newer. There are no packages to install.
+## Try it locally
+
+From the project folder, run this with Node.js 20 or newer.
 
 ```sh
-npm start      # then open http://localhost:3000
-npm test       # runs the tests in test/
+npm start
 ```
 
-## Saved jobs
+Open [the job board](http://localhost:3000). Find a job you like, hit **Save**, and try a different search. Your job will be right where you left it in **Saved jobs**.
 
-Found a job you like? Click **Save**. Try a different search, then refresh the page. Your job will be right where you left it in **Saved jobs**. Click **Remove** to take it off the list. The list also survives a server restart and is shared by everyone using this server.
+To run the tests in a separate terminal, use this command from the same folder.
+
+```sh
+npm test
+```
+
+The 11 tests cover search, repeat saves, overlapping requests, invalid input, and what happens to saved and removed jobs when the server restarts.
+
+## How I kept saves simple
+
+I used Node’s built-in modules and one shared file, `saved-jobs.json`. The file holds just job IDs, so titles, companies, and locations still come from the job catalog.
+
+A quick double-click should leave you with one saved job. The server handles changes one at a time. Each save reads the latest list and adds the job only if it’s new. That way, two different jobs saved at the same moment both make it onto the list. The server writes a complete copy before replacing the old file.
+
+## Saved jobs API
 
 | Request | Result |
 | --- | --- |
@@ -22,10 +36,8 @@ Found a job you like? Click **Save**. Try a different search, then refresh the p
 | `POST /api/saved` with `{ "jobId": "j1" }` | `201` with the saved job, or `200` with the same job when already saved |
 | `DELETE /api/saved/j1` | `204`, including when the known job was already removed |
 
-Malformed JSON or invalid IDs get a `400` JSON error, unknown jobs get a `404`, and bodies over 4 KiB get a `413`. The built-in tests exercise the HTTP routes with isolated files, including overlapping saves and persistence across restarts.
+Malformed JSON or invalid IDs return `400`, unknown jobs return `404`, and request bodies over 4 KiB return `413`.
 
-**Design decision.** Two quick clicks on the same job should leave you with one saved job. The server handles changes one at a time. Each save reads the latest list and adds the job only if it’s new, so two different jobs saved at the same moment both make it onto the list.
+## What I’d add next
 
-The file stores just the job IDs so the catalog keeps all the job details in one place. Each update writes a complete copy before replacing the old file.
-
-**Next step.** Add accounts and a separate saved list for each user.
+I’d add accounts so each student could keep their own shortlist.
