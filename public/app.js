@@ -3,6 +3,7 @@ const search = document.getElementById("search");
 const searchStatus = document.getElementById("search-status");
 const savedList = document.getElementById("saved-jobs");
 const savedHeading = document.getElementById("saved-heading");
+const savedCount = document.getElementById("saved-count");
 const savedStatus = document.getElementById("saved-status");
 const emptySaved = document.getElementById("empty-saved");
 const retrySaved = document.getElementById("retry-saved");
@@ -23,6 +24,8 @@ function updateActions() {
   for (const button of savedList.querySelectorAll("button")) {
     button.setAttribute("aria-disabled", String(pending));
   }
+  savedCount.textContent = savedIds.size;
+  savedCount.hidden = !savedReady;
   emptySaved.hidden = !savedReady || savedIds.size > 0;
 }
 
@@ -36,6 +39,7 @@ function jobCard(job, action) {
   const company = document.createElement("p");
   company.textContent = `${job.company} · ${job.location}`;
   const stipend = document.createElement("p");
+  stipend.className = "stipend";
   stipend.textContent = `₹${job.stipend.toLocaleString("en-IN")} a month`;
   details.append(title, company, stipend);
 

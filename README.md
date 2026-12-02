@@ -1,6 +1,6 @@
 # Job board
 
-I wanted students to be able to save a job they like and keep looking. **Saved jobs** keeps a shortlist in the same page, so it’s easy to come back to a listing after a new search, a refresh, or a server restart. The listings in this demo are fictional.
+I wanted students to be able to save a job they like and keep looking. **Saved jobs** keeps a shortlist on the same page, so it’s easy to come back to a listing after a new search, a refresh, or a server restart. The count updates as jobs are saved or removed. The listings in this demo are fictional.
 
 ![20-second demo showing a job being saved, a search for Pune, a page reload with the saved job still visible, and the job being removed.](docs/saved-jobs-demo.gif)
 
@@ -41,3 +41,13 @@ Malformed JSON or invalid IDs return `400`, unknown jobs return `404`, and reque
 ## What I’d add next
 
 I’d add accounts so each student could keep their own shortlist.
+
+## Screenshots
+
+### Desktop
+
+![Desktop layout with search results next to a two-job shortlist.](docs/job-board-desktop.png)
+
+### Mobile
+
+![Mobile layout showing a Pune search result, the saved jobs shortcut, and a one-job shortlist.](docs/job-board-mobile.png)
