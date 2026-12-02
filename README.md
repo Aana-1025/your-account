@@ -2,6 +2,8 @@
 
 I wanted students to be able to save a job they like and keep looking. **Saved jobs** keeps a shortlist on the same page, so it’s easy to come back to a listing after a new search, a refresh, or a server restart. The count updates as jobs are saved or removed. The listings in this demo are fictional.
 
+**Watch the 20-second demo.** Give the GIF one loop to see the full save, search, refresh, and remove flow.
+
 ![20-second demo showing a job being saved, a search for Pune, a page reload with the saved job still visible, and the job being removed.](docs/saved-jobs-demo.gif)
 
 ## Try it locally
