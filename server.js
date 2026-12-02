@@ -7,6 +7,11 @@ import { createSavedStore } from "./lib/saved.js";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const MAX_SAVE_BODY_BYTES = 4096;
+const publicFiles = new Map([
+  ["/", ["index.html", "text/html"]],
+  ["/app.js", ["app.js", "text/javascript"]],
+  ["/styles.css", ["styles.css", "text/css"]],
+]);
 
 function sendJson(res, status, body) {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8" });
@@ -78,9 +83,9 @@ export function createApp({ savedFile } = {}) {
           return res.end();
         }
       }
-      if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/app.js")) {
-        const file = url.pathname === "/" ? "index.html" : "app.js";
-        const type = file.endsWith(".html") ? "text/html" : "text/javascript";
+      const asset = publicFiles.get(url.pathname);
+      if (req.method === "GET" && asset) {
+        const [file, type] = asset;
         const body = await readFile(new URL(`./public/${file}`, import.meta.url));
         res.writeHead(200, { "content-type": `${type}; charset=utf-8` });
         return res.end(body);

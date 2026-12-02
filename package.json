@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:browser": "node --test checks/browser-smoke.mjs"
   },
   "engines": {
     "node": ">=20"

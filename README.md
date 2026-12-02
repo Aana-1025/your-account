@@ -22,11 +22,23 @@ npm test
 
 The 11 tests cover search, repeat saves, overlapping requests, invalid input, and what happens to saved and removed jobs when the server restarts.
 
+### Optional browser check
+
+The app and `npm test` use only Node’s built-in modules. To repeat the demo in a real browser, set up Playwright and Chromium from the project folder.
+
+```sh
+npm install --no-save --package-lock=false playwright@1.65.1
+npx playwright install chromium
+npm run test:browser
+```
+
+The browser check starts its own server with temporary data. It checks that the stylesheet loads, saves a job with the keyboard, searches for Pune, reloads the page, and removes the job on a narrow screen. The saved count goes from zero to one and back to zero.
+
 ## How I kept saves simple
 
 I used Node’s built-in modules and one shared file, `saved-jobs.json`. The file holds just job IDs, so titles, companies, and locations still come from the job catalog.
 
-A quick double-click should leave you with one saved job. The server handles changes one at a time. Each save reads the latest list and adds the job only if it’s new. That way, two different jobs saved at the same moment both make it onto the list. The server writes a complete copy before replacing the old file.
+A quick double-click should leave you with one saved job. The write queue assumes a single running Node server and handles changes one at a time. Each save reads the latest list and adds the job only if it’s new. That way, two different jobs saved at the same moment both make it onto the list. The server writes a complete copy before replacing the old file.
 
 ## Saved jobs API
 
